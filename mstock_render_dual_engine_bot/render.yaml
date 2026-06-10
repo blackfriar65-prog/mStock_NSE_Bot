@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: mstock-dual-engine-bot
+    env: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MSTOCK_API_KEY
+        sync: false
+      - key: MSTOCK_TOTP_SECRET
+        sync: false
+      - key: MSTOCK_AUTO_LOGIN
+        value: "true"
+      - key: FEED_POLL_MS
+        value: "4500"
+      - key: FEED_CHUNK_SIZE
+        value: "40"
